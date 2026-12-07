@@ -197,6 +197,27 @@ p { text-wrap: pretty; }
 }
 .documents li.vide { display: block; color: var(--encre-pale); border-bottom: 0; }
 
+/* Actualités */
+
+.actu { margin-bottom: 28px; padding: 24px 26px; }
+.actu h2 { margin: 6px 0 14px; font-size: 1.5rem; }
+.actu > p { max-width: 70ch; }
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.photos a { display: block; border-radius: var(--rayon-petit); overflow: hidden; }
+.photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform .2s;
+}
+.photos a:hover img { transform: scale(1.03); }
+
 /* Calendrier */
 
 .agenda { list-style: none; padding: 0; margin: 0; }

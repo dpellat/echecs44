@@ -25,17 +25,21 @@ se met dans `.git/info/exclude` (local, non versionné).
 |---|---|
 | `index.html` | Accueil : calendrier de la saison (écrit à la main), liens utiles |
 | `clubs.html`, `interclubs.html` | Listes générées par `outils/maj_ffe.py` entre `<!-- FFE:DEBUT -->` et `<!-- FFE:FIN -->` ; le reste de ces pages se modifie à la main |
+| `actualites.html` | Articles avec photos sur les événements du Comité ; photos dans `images/actualites/` ; modèle d'article en commentaire |
 | `documents.html` | Comptes rendus et calendriers à télécharger ; fichiers dans `documents/comptes-rendus/` et `documents/calendriers/` ; modèle de ligne en commentaire |
 | `comite.html` | Bureau, responsables, contact (`comite44echecs@gmail.com`) |
 | `style.css` | Feuille commune ; couleurs en variables `:root` reprises de carquefou-echecs.fr |
 | `polices/` | Geist et League Spartan hébergées localement (pas d'appel à Google Fonts, pour le RGPD) |
 | `images/` | `logo.png` (cachet à fond transparent), `favicon.png`, `cachet-cdje44.jpg` (original) |
 
-L'en-tête et le menu sont recopiés dans chaque page : toute modification du menu se fait dans les **cinq** fichiers HTML.
+L'en-tête et le menu sont recopiés dans chaque page : toute modification du menu se fait dans les **six** fichiers HTML.
 
 ## Mises à jour courantes
 
 - **Calendrier** : une ligne `<li><span class="date">…</span><span>…</span></li>` par événement dans `index.html`, ordre chronologique.
+- **Actualités** : un `<article class="actu carte">` par événement dans `actualites.html`, plus récent en haut ;
+  photos réduites à ~1600 px de large, nommées avec la date (`2027-01-15-cdj-1.jpg`), texte `alt` pour chacune.
+  L'utilisateur a l'autorisation des parents pour les photos de jeunes ; signaler quand même tout nom ou donnée personnelle d'enfant dans le texte.
 - **Documents** : nom de fichier sans espaces ni accents, préfixé par la date (`2026-09-22-comite-directeur.pdf`), plus récent en haut ;
   retirer la ligne « Aucun … pour le moment » de la section concernée.
 - **Clubs et équipes** (début de saison, ou après chaque tour de Coupe de France) : `python outils/maj_ffe.py`
