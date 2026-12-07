@@ -1,0 +1,246 @@
+/* Comité du Jeu d'Échecs de Loire-Atlantique — feuille de style commune.
+   Palette et typographie reprises de carquefou-echecs.fr. */
+
+/* Polices hébergées avec le site (jeu latin, accents compris) : aucun appel à Google Fonts. */
+@font-face {
+  font-family: "Geist";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("polices/geist.woff2") format("woff2");
+}
+@font-face {
+  font-family: "League Spartan";
+  font-weight: 700;
+  font-display: swap;
+  src: url("polices/league-spartan-700.woff2") format("woff2");
+}
+
+:root {
+  --vert: #1e5f47;        /* liens, éléments actifs */
+  --vert-fonce: #174634;
+  --vert-clair: #e6efe9;  /* fonds au survol, en-têtes de tableau */
+  --or: #ccb478;          /* accents décoratifs */
+  --or-texte: #7a6535;    /* doré lisible sur fond crème */
+  --creme: #f6f4e7;       /* en-tête et pied de page */
+  --encre: #1c1b17;       /* titres */
+  --encre-douce: #4a4740; /* texte courant */
+  --encre-pale: #6f6a5e;  /* dates, mentions */
+  --trait: #e5e0cc;       /* bordures fines */
+  --surface: #ffffff;
+  --rayon: 14px;
+  --rayon-petit: 8px;
+  --ombre: 0 1px 2px rgb(28 27 23 / .05), 0 2px 6px rgb(28 27 23 / .05);
+  --ombre-survol: 0 2px 4px rgb(28 27 23 / .06), 0 12px 24px -6px rgb(28 27 23 / .12);
+  --police-titres: "League Spartan", ui-sans-serif, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--encre-douce);
+  background: var(--surface);
+}
+
+a {
+  color: var(--vert);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgb(30 95 71 / .3);
+  text-underline-offset: 4px;
+  transition: color .15s, text-decoration-color .15s;
+}
+a:hover { color: var(--vert-fonce); text-decoration-color: currentColor; }
+
+:focus-visible { outline: 2px solid var(--vert); outline-offset: 2px; }
+
+.conteneur {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* En-tête et navigation */
+
+.entete {
+  background: var(--creme);
+  border-bottom: 1px solid var(--trait);
+}
+
+.entete .conteneur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--police-titres);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: -.01em;
+  color: var(--encre);
+  text-decoration: none;
+}
+.logo img { width: auto; height: 72px; }
+.logo small {
+  display: block;
+  margin-top: 4px;
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: .85rem;
+  letter-spacing: 0;
+  color: var(--or-texte);
+}
+.logo:hover { color: var(--encre); }
+
+.nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.nav a {
+  position: relative;
+  padding: 4px 0;
+  font-weight: 600;
+  color: var(--or-texte);
+  text-decoration: none;
+}
+/* Soulignement doré, comme sur carquefou-echecs.fr */
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--or);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s;
+}
+.nav a:hover { color: var(--encre); }
+.nav a:hover::after, .nav a[aria-current="page"]::after { transform: scaleX(1); }
+.nav a[aria-current="page"] { color: var(--encre); }
+
+/* Contenu */
+
+main.conteneur { padding-top: 48px; padding-bottom: 64px; }
+
+h1, h2, h3 { color: var(--encre); line-height: 1.2; text-wrap: balance; }
+h1, h2 { font-family: var(--police-titres); font-weight: 700; letter-spacing: -.01em; }
+h1 { font-size: 2.25rem; margin: 0 0 10px; }
+h2 { font-size: 1.75rem; margin: 48px 0 16px; }
+h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: var(--or);
+}
+h3 { font-size: 1.15rem; font-weight: 600; margin: 28px 0 10px; }
+
+p { text-wrap: pretty; }
+.intro { font-size: 1.1rem; max-width: 65ch; margin-top: 0; }
+.note { color: var(--encre-pale); font-size: .9rem; }
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+
+.carte {
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 20px 22px;
+  transition: box-shadow .2s, transform .2s;
+}
+.grille .carte:hover { transform: translateY(-2px); box-shadow: var(--ombre-survol); }
+.carte h3 { margin-top: 0; }
+.pleine-largeur { grid-column: 1 / -1; }
+.grille-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.agenda-colonnes { columns: 2 22rem; column-gap: 40px; }
+.agenda-colonnes li { break-inside: avoid; }
+.carte p { margin: 4px 0; }
+.carte .ville {
+  color: var(--or-texte);
+  font-size: .8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.liens { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px !important; font-size: .95rem; }
+
+/* Calendrier */
+
+.agenda { list-style: none; padding: 0; margin: 0; }
+.agenda li {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--trait);
+}
+.agenda li:last-child { border-bottom: 0; }
+.agenda .date { font-weight: 600; color: var(--vert); }
+
+/* Tableaux */
+
+.tableau-defile {
+  overflow-x: auto;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: .95rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--trait); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--creme); }
+th { background: var(--vert-clair); color: var(--vert-fonce); font-weight: 600; }
+
+.filtre { margin: 20px 0 8px; }
+.filtre select {
+  font: inherit;
+  color: var(--encre);
+  padding: 8px 12px;
+  border-radius: var(--rayon-petit);
+  border: 1px solid var(--trait);
+  background: var(--surface);
+  max-width: 100%;
+}
+.filtre select:hover { border-color: rgb(30 95 71 / .4); }
+
+/* Pied de page */
+
+.pied {
+  background: var(--creme);
+  border-top: 1px solid var(--trait);
+  color: var(--encre-douce);
+  font-size: .9rem;
+  padding: 32px 0;
+}
+
+@media (max-width: 560px) {
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.45rem; }
+  .agenda li { grid-template-columns: 1fr; gap: 0; }
+  .nav { gap: 4px 18px; }
+  .logo { font-size: 1.25rem; gap: 10px; }
+  .logo img { height: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: .01ms !important; }
+}
